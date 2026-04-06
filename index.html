@@ -1,0 +1,193 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Abhii 🖤</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #fff8b0, #ffd54f);
+  overflow-x: hidden;
+}
+
+/* Background */
+.flower-bg {
+  position: fixed;
+  width: 100%;
+  height: 100%;
+  background-image: url('https://i.ibb.co/YB5p4QJ1/images-6-25.jpg');
+  background-size: cover;
+  opacity: 0.2;
+  z-index: -1;
+  animation: float 20s infinite linear;
+}
+
+@keyframes float {
+  0% {background-position: 0 0;}
+  100% {background-position: 1000px 1000px;}
+}
+
+/* Layout */
+.container {
+  text-align: center;
+  padding: 50px 20px;
+}
+
+h1 {
+  font-size: 3em;
+  color: #333;
+}
+
+.btn {
+  margin-top: 30px;
+  padding: 15px 30px;
+  font-size: 1.2em;
+  background: #000;
+  color: #fff;
+  border: none;
+  border-radius: 30px;
+  cursor: pointer;
+}
+
+.btn:hover {
+  background: #444;
+  transform: scale(1.1);
+}
+
+/* Content */
+.hidden { display: none; }
+.show { display: block; }
+
+.message {
+  font-size: 1.3em;
+  max-width: 600px;
+  margin: auto;
+  background: rgba(255,255,255,0.9);
+  padding: 20px;
+  border-radius: 20px;
+}
+
+/* Carousel */
+.carousel {
+  position: relative;
+  max-width: 360px;
+  margin: 30px auto;
+  overflow: hidden;
+  border-radius: 20px;
+}
+
+.slides {
+  display: flex;
+  transition: transform 0.5s ease-in-out;
+}
+
+.slide {
+  min-width: 100%;
+}
+
+.slide img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+  object-fit: contain;
+}
+
+/* Buttons */
+.prev, .next {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  background: rgba(0,0,0,0.6);
+  color: white;
+  border: none;
+  padding: 8px 12px;
+  border-radius: 50%;
+  cursor: pointer;
+}
+
+.prev { left: 10px; }
+.next { right: 10px; }
+
+/* Spotify */
+a.spotify {
+  display: block;
+  margin-top: 20px;
+  color: #000;
+  font-weight: bold;
+  text-decoration: none;
+}
+
+a.spotify:hover {
+  text-decoration: underline;
+}
+</style>
+</head>
+
+<body>
+
+<div class="flower-bg"></div>
+
+<div class="container">
+  <h1>Happy Birthday Abhii 🖤</h1>
+  <button class="btn" onclick="showContent()">Click Here 🎁</button>
+
+  <div id="content" class="hidden">
+    
+    <div class="message">
+      I never had anyone like you, and I never will. You always find happiness in even the smallest things, but you deserve so much more. You deserve to be happy always, and I want to see that.  
+      <br><br>
+      I just love celebrating your birthday because I always owe you one for existing. Be well for me… and btw, you are truly a supercalifragilisticexpialidocious one Abhiii🤗🖤
+    </div>
+
+    <!-- IMAGES -->
+    <div class="carousel">
+      <div class="slides">
+
+        <div class="slide">
+          <img src="https://i.ibb.co/FcJgxgN/IMG-20240819-WA0030-3.jpg">
+        </div>
+
+        <div class="slide">
+          <img src="https://i.ibb.co/XfmBCTdw/IMG-20240912-WA0066-4.jpg">
+        </div>
+
+      </div>
+
+      <button class="prev" onclick="moveSlide(-1)">❮</button>
+      <button class="next" onclick="moveSlide(1)">❯</button>
+    </div>
+
+    <!-- ✅ SPOTIFY LINK BACK -->
+    <a class="spotify" href="https://open.spotify.com/track/4hTcGYU6uXZVCAfIMsxhlC" target="_blank">
+      🎵 I always listen to this
+    </a>
+
+  </div>
+</div>
+
+<script>
+function showContent() {
+  document.getElementById('content').classList.remove('hidden');
+  document.getElementById('content').classList.add('show');
+}
+
+let index = 0;
+
+function moveSlide(step) {
+  const slides = document.querySelector('.slides');
+  const total = document.querySelectorAll('.slide').length;
+
+  index = (index + step + total) % total;
+  slides.style.transform = `translateX(-${index * 100}%)`;
+}
+
+setInterval(() => {
+  moveSlide(1);
+}, 3000);
+</script>
+
+</body>
+</html>
